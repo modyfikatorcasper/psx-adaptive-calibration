@@ -28,4 +28,4 @@ W zbadanym protokole nie znaleźliśmy udokumentowanej komendy zapisu własnej k
 
 W naszych próbach zmodyfikowany pad PS1 dawał mniej powtarzalne środki niż PS2 po wymianie analogów. Przykładowo LY w wybranych powrotach PS1 przyjmowała 130–137, podczas gdy końcowa seria kierunkowa lewej gałki PS2 po obrocie utrzymywała LY 125 i LX 126–127. To porównanie tych egzemplarzy i prób, nie wszystkich padów PS1 i PS2; PS1 był niezłożony, a warunki oraz historie ruchów różniły się.
 
-Badania i pomiary: **Kacper Lewandowski, znany też jako modyfikator Modi / modyfikator 89**.
+Badania i pomiary: **Kacper Lewandowski — Modi / modyfikator89 / Modyfikatorcasper**.
