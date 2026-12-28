@@ -1,34 +1,40 @@
-# Adaptacyjna kalibracja PS1 i PS2 — badania RAW
+# Modi PSX RAW — adaptacyjna kalibracja kontrolerów PS1 i PS2
 
-Zmierzyliśmy, jak historia wychyleń i wymiana analogów wpływają na wartości raportowanego środka w badanych kontrolerach PS1 i PS2.
+[Tester RAW](https://modyfikatorcasper.github.io/psx-adaptive-calibration/tester/) · [Pełny raport](docs/ADAPTIVE_CALIBRATION_PL.md) · [English](README_EN.md)
 
-**[Otwórz prosty tester RAW](https://modyfikatorcasper.github.io/psx-adaptive-calibration/tester/)** · **[Pełny raport](docs/ADAPTIVE_CALIBRATION_PL.md)** · **[Zbuduj adapter](docs/DIY_PL.md)**
+Badanie zakończone 11 października 2026 r. Sprawdziliśmy, czy historia ruchów i wymiana analogów wpływają na pozycję środka raportowaną przez DualShock i DualShock 2.
 
-## Najważniejszy wynik
+## Co zmierzyliśmy?
 
-W PS2 po wymianie analogów pierwsze cztery kierunki dały powroty prawej gałki 107/134, 105/148, 105/121 i 132/121. Następna seria: 133/122, 133/122, 131/122 i 133/122. Rozrzut powrotów spadł z **27/27 do 2/0 RAW**. Lewa po wcześniejszym obrocie wracała po kierunkach do **126–127/125**.
+Na badanym DualShock 2, po wymianie modułów:
 
-To mocny dowód zachowania zgodnego z adaptacją zależną od poznanego zakresu i historii ruchu. Nie jest to odczyt kodu firmware Sony ani dowód identycznego mechanizmu we wszystkich rewizjach. RAW oznacza bajty wysyłane przez kontroler, nie surowy ADC. Samo uruchomienie nie gwarantowało 128/128; nie twierdzimy też, że start nie uczestniczy w kalibracji.
+- **Prawa gałka:** rozrzut kolejnych powrotów X/Y zmienił się z **27/27 do 2/0 RAW** między dwiema seriami pełnych wychyleń.
+- **Lewa gałka:** po wcześniejszym obrocie powroty mieściły się w zakresie **126–127/125**.
+- W tej serii odczytano **26 330 raportów** bez wykrytych luk lub błędów; wartości były zgodne z ramkami kontrolera.
 
-W naszych próbach zmodyfikowany pad PS1 dawał mniej powtarzalne środki niż PS2 po wymianie analogów. Przykładowo LY w wybranych powrotach PS1 przyjmowała 130–137, podczas gdy końcowa seria kierunkowa lewej gałki PS2 po obrocie utrzymywała LY 125 i LX 126–127. To porównanie tych egzemplarzy i prób, nie wszystkich padów PS1 i PS2; PS1 był niezłożony, a warunki oraz historie ruchów różniły się.
+## Nasz wniosek
+
+Wyniki pokazują, że historia ruchów i poznany zakres mają znaczenie dla powtarzalności raportowanego środka. Nie oznacza to idealnego 128/128 ani odtworzenia dokładnego algorytmu Sony. Nie wykluczamy inicjalizacji podczas podłączenia. Wyniki odnoszą się do badanych egzemplarzy; kontroler PS1 był niezłożony, a warunki montażu i ruchów różniły się. Charakterystyka zamienników oznaczonych jako 60° nie została niezależnie zmierzona.
+
+## Narzędzie badawcze
+
+Modi PSX Adapter (RP2040-Zero) przekazuje raportowane przez kontroler wartości protokołu 0–255. Modi PSX Lab pozwala je obserwować i eksportować sesje. To bajty po wewnętrznym przetwarzaniu przez pad, nie surowe próbki ADC. Tor RAW nie dodaje martwych stref, wygładzania, skalowania ani korekcji środka. „Zapisz środek” jest lokalnym odniesieniem. Publiczny tester jest odczytowy; interfejs developerski pozostaje lokalny.
+
+Odczyt nacisku sprawdzono na badanym DS2. **Wibracje nie zostały sprawdzone; schemat nie zasila silników.**
 
 ## Materiały
 
-- [Raport: przebieg, wyniki, interpretacja i ograniczenia](docs/ADAPTIVE_CALIBRATION_PL.md).
-- [Krótki tekst do publikacji](docs/ADAPTIVE_CALIBRATION_POST_PL.md).
-- [Pakiet dowodowy i skróty SHA-256](docs/research/center-2026-10-11/evidence.json).
-- [Pełne zachowane dane badawcze](data/README.md), również przerwane próby oznaczone w analizach.
-- [Schemat i budowa z RP2040-Zero oraz gniazdem odzyskanym z PS2](docs/DIY_PL.md).
-- [Firmware 2.1: UF2, źródła, zależności i licencje](firmware/README.md).
-- [Potwierdzenie odczytu pressure](docs/HARDWARE_BASELINE_PL.md), [poprawka ANALOG](docs/ANALOG_BUTTON_FIX_PL.md).
-- [Przegląd dokumentacji i wcześniejsze hipotezy](docs/RESEARCH_PL.md).
-
-Publiczny tester pokazuje gałki, przyciski, pressure, ramkę RAW i statystyki oraz pozwala pobrać własny zapis. Nie zawiera demo, zakładki developerskiej, terminala ani automatów badawczych. Nie wysyła komend do adaptera. Narzędzia developerskie pozostają lokalne.
-
-**Wibracje nie zostały sprawdzone; schemat nie zasila silników.** Odczyt pressure nie wymaga wibracji.
-
-Badanie zamknięto 11 października 2026 r. Pomiary wykonano na konkretnych egzemplarzach, a oznaczenia modułów i kąt 60° pochodziły od prowadzącego; nie zmierzono niezależnie ich charakterystyki elektrycznej.
+- [Raport: metodologia, przebieg, wyniki i ograniczenia](docs/ADAPTIVE_CALIBRATION_PL.md)
+- [Krótki tekst do publikacji](docs/ADAPTIVE_CALIBRATION_POST_PL.md)
+- [Pakiet dowodowy i skróty SHA-256](docs/research/center-2026-10-11/evidence.json)
+- [Zachowane dane badawcze, również przerwane próby](data/README.md)
+- [Dokumentacja adaptera](docs/DIY_PL.md)
+- [Firmware 2.1: UF2, źródła, zależności i licencje](firmware/README.md)
+- [Odczyt pressure](docs/HARDWARE_BASELINE_PL.md) · [Poprawka ANALOG](docs/ANALOG_BUTTON_FIX_PL.md)
+- [Przegląd dokumentacji i hipotez](docs/RESEARCH_PL.md)
 
 ---
 
-Badania i pomiary: **Kacper Lewandowski, znany też jako modyfikator Modi / modyfikator 89**. Adapter korzysta z kodu Joypad OS, Pico SDK i TinyUSB; pełne informacje o pochodzeniu i licencjach zawiera [NOTICE](NOTICE). Nazwy Sony i PlayStation identyfikują badane urządzenia; projekt jest niezależny.
+**Badania i pomiary: Kacper Lewandowski — Modi / modyfikator89 / Modyfikatorcasper**
+
+Adapter korzysta z kodu Joypad OS, Pico SDK i TinyUSB. Autorzy, pochodzenie oraz warunki licencyjne: [NOTICE](NOTICE). Nazwy Sony i PlayStation identyfikują badane urządzenia; projekt jest niezależny.
