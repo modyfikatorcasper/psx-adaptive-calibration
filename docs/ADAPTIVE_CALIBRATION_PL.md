@@ -245,4 +245,4 @@ W naszych próbach zmodyfikowany pad PS1 dawał mniej powtarzalne środki niż P
 
 Tym badaniem wyjaśniamy konkretną niejasność istotną dla napraw i diagnostyki: określenie „autokalibracja” nie uprawnia do założenia, że po samym włączeniu pad ma już końcowe, idealne centrum. Udostępnione sekwencje ruchów, logi RAW i tester pozwalają tę różnicę samodzielnie sprawdzić. Nie jest to dowód, że przy starcie nie zachodzą żadne czynności kalibracyjne, ani pomiar zachowania na konsoli — zarejestrowane badanie wykonano z adapterem przy PC.
 
-**Badania i pomiary: Kacper Lewandowski — modyfikatorCasper / modi / modyfikator89.**
+**Badania i pomiary: Kacper Lewandowski — Modi / modyfikator89 / Modyfikatorcasper.**
